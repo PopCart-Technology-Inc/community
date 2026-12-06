@@ -3,12 +3,16 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Config } from '../config.ts';
 import type { Db } from '../db/index.ts';
+import type { Scope } from './scopes.ts';
 
 export interface SessionUser {
   id: string;
   handle: string;
-  role: 'member' | 'staff';
   status: 'active' | 'suspended' | 'deleted';
+  /** The staff role the person holds now (ended roles count as none), or null. */
+  staffRole: string | null;
+  /** What that role lets them do (decision 0009). Empty for members. */
+  scopes: Scope[];
 }
 
 export interface Ctx {
@@ -24,6 +28,12 @@ export interface Ctx {
   user: SessionUser | null;
   /** The client address (X-Forwarded-For only when config.trustProxy). */
   ip: string;
+  /**
+   * Staff host only (decision 0009): the keyed hash of the address the gate let through, or null when
+   * the gate is off (a staff host on this machine). Undefined on the public host. On the staff host,
+   * `user` is the staff session, never a member session.
+   */
+  staffGate?: Buffer | null;
   /** Parsed JSON body (max 64 KB); throws HttpError 400 on bad JSON. */
   json<T = Record<string, unknown>>(): Promise<T>;
   /** Raw body bytes (max given, default 4 MB), for uploads. */
