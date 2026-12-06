@@ -4,6 +4,9 @@ Every change people will notice is listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Added (0.11.2)
+- Agent instructions are versioned: `agent-instructions.json` gives `CLAUDE.md`, `AGENTS.md` and `.claude/` each a semantic version, and the pre-commit hook and pull request checks refuse an instruction change without a higher version.
+
 ### Added (0.11.1)
 - Every change is versioned: pull requests must add a line here, and a release must use the next version its lines call for. Checked by the pre-push hook, the pull request checks and the release workflow (`tools/ci/changelog.py`).
 
