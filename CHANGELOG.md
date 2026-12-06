@@ -4,6 +4,9 @@ Every change people will notice is listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Security (0.11.3)
+- The test workflow uses `actions/setup-node` 7.1.0, pinned to its full commit SHA.
+
 ### Added (0.11.0)
 - **Live site review** at `/review`, for everyone, signed in or not: send your website to be reviewed on the PopCart Community live. One entry per browser per live (one essential cookie). Every consent point (shown live, recorded, you own it, it is clean, a random draw, how your data is kept) must be agreed and the entry signed by typing your full name. The page says whether entries are open, live.
 - **Live review in the Admin panel** (`/admin/review` on the staff host, new scope `review.host`), made to be shown on the live: the round, the wheel and the queue. Staff check each entry and let it in before it can reach the wheel; unchecked entries show only with the controls. Open and close entries, start a new round, spin, copy the picked link for the review browser, then mark the site reviewed, skipped or back in the draw, or remove an entry, and find an entry in any round to honour a withdrawal after its round. The server makes the draw; the wheel lands on it. The live shows only the **stream scene**, its own window (`/admin/review/scene`, opened from the controls): it never holds the To check list, the search or the round controls, and keeps Spin, Copy link, Reviewed and Skip for a host with one screen. Each change is in the staff audit log, by entry and round only.
