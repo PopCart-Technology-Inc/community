@@ -4,6 +4,9 @@ Every change people will notice is listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Security (0.11.4)
+- Every workflow uses `actions/checkout` 7.0.1, pinned to its full commit SHA (was 4.2.2). The test workflow still pins the older checkout until its own update merges.
+
 ### Security (0.11.3)
 - The test workflow uses `actions/setup-node` 7.1.0, pinned to its full commit SHA.
 
