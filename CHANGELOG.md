@@ -4,6 +4,9 @@ Every change people will notice is listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+### Security (0.11.3)
+- The test workflow uses `actions/setup-node` 7.1.0, pinned to its full commit SHA.
+
 ### Added (0.11.2)
 - Agent instructions are versioned: `agent-instructions.json` gives `CLAUDE.md`, `AGENTS.md` and `.claude/` each a semantic version, and the pre-commit hook and pull request checks refuse an instruction change without a higher version.
 
